@@ -1,0 +1,57 @@
+# matrix-sso
+
+A local Matrix stack in Docker Compose. Login goes through Authentik, it works with Element X, and video calls run through Element Call.
+Everything is served on `*.home.arpa` behind Caddy with a self-signed local CA.
+
+| URL | Service |
+|---|---|
+| https://chat.home.arpa | Element Web |
+| https://matrix.home.arpa | Synapse (server name `home.arpa`, users are `@name:home.arpa`) |
+| https://home.arpa | Matrix Authentication Service (MAS), the OIDC login used by Element X and Element Web; also serves `.well-known/matrix/*` |
+| https://auth.home.arpa | Authentik, the identity provider behind MAS |
+| `matrix.home.arpa/livekit/{sfu,jwt}` | LiveKit SFU + `lk-jwt-service`, the Element Call backend |
+
+## How it fits together
+
+```
+browser / Element X ──► Caddy (443, local CA) ──► Element Web
+                                         ├──► Synapse ◄──► MAS ──► Authentik (upstream OIDC)
+                                         └──► lk-jwt-service ──► LiveKit (ICE: 7881/tcp, 7882/udp)
+```
+
+- **Login:** Synapse hands authentication to MAS (`matrix_authentication_service` in `homeserver.yaml`).
+  MAS has password login turned off and sends everyone to Authentik.
+  The Authentik username becomes the Matrix localpart. `on_conflict: add` links an Authentik user to an existing Matrix account with the same name.
+- **Authentik setup** is declarative, in [`blueprints/`](blueprints): the OAuth2 provider/application, plus the demo users.
+- **Hostnames:** Caddy has Docker network aliases for every `*.home.arpa` name, so containers reach each other through the same URLs a browser uses.
+  MAS and lk-jwt-service trust the local CA through a mounted CA bundle, and Synapse through `SSL_CERT_FILE`.
+- **Calls:** Element Call needs `matrix_rtc` transports and `.well-known` `rtc_foci`, plus delayed events (`max_event_delay_duration`) and MSC3266/MSC4222.
+  Call membership events have to be at power level 0 for everyone to join; see [`scripts/allow_calls.py`](scripts/allow_calls.py).
+
+## Demo data
+
+[`scripts/sons_of_israel.py`](scripts/sons_of_israel.py) creates Jacob and his male descendants down to his great-grandsons (NRSVUE spellings; Genesis 46, Exodus 6, Numbers 26).
+That's 83 accounts, in 12 tribe rooms (one per son of Jacob, created by `@jacob`).
+`python3 scripts/sons_of_israel.py list` shows the list.
+The Synapse part of the script predates MAS. It uses Synapse's admin login endpoint, which isn't available once MAS is enabled.
+
+## What is *not* in this repo
+
+Secrets and generated state are gitignored (see [`.gitignore`](.gitignore), which is an allowlist):
+
+- `.env`: all passwords and keys (template: [`.env.example`](.env.example))
+- `synapse/`: `homeserver.yaml` (DB password, secrets), the signing key, the media store
+- `mas/config.yaml`: MAS signing keys and secrets (generate with `mas-cli config generate --synapse-config homeserver.yaml`, then set `http.public_base`, `database`, `matrix`, `passwords.enabled: false` and `upstream_oauth2`; see the MAS docs)
+- `livekit/livekit.yaml` (template: [`livekit/livekit.yaml.example`](livekit/livekit.yaml.example))
+- `caddy/data`: Caddy's local CA, *including its private key*
+
+So this is a reference setup rather than a one-command installer.
+Setting it up from scratch means generating `.env`, a Synapse config (`synapse generate`, then Postgres + the MAS/RTC blocks described above), and a MAS config.
+
+## Client setup
+
+- Map `home.arpa`, `chat.home.arpa`, `matrix.home.arpa` and `auth.home.arpa` to the host in your hosts file or DNS.
+- Trust Caddy's root CA: `caddy/data/caddy/pki/authorities/local/root.crt`.
+  - **Windows:** `certutil -user -addstore Root root.crt`
+  - **Firefox:** Firefox keeps its own store; add the CA with NSS `certutil -A -t "C,," -d sql:<profile>` or through the Firefox settings.
+- `./check.sh` probes every endpoint.

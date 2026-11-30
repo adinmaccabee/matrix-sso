@@ -1,0 +1,27 @@
+# Allowlist: ignore everything, then opt specific files back in.
+# Secrets live in .env, synapse/, mas/config.yaml, livekit/livekit.yaml and caddy/data (CA private key).
+/*
+!/.gitignore
+!/.env.example
+!/README.md
+!/compose.yml
+!/Caddyfile
+!/check.sh
+
+!/blueprints/
+/blueprints/*
+!/blueprints/matrix-synapse.yaml
+!/blueprints/sons-of-israel.yaml
+
+!/element/
+/element/*
+!/element/config.json
+
+!/livekit/
+/livekit/*
+!/livekit/livekit.yaml.example
+
+!/scripts/
+/scripts/*
+!/scripts/sons_of_israel.py
+!/scripts/allow_calls.py

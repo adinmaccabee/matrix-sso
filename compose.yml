@@ -1,0 +1,139 @@
+# Local dev stack behind Caddy (internal TLS) on home.arpa:
+#   https://chat.home.arpa    Element Web
+#   https://matrix.home.arpa  Synapse (server_name: home.arpa)
+#   https://auth.home.arpa    Authentik (admin user: akadmin, password in .env)
+# Windows hosts file maps these names to 127.0.0.1; inside Docker, the same names
+# resolve to Caddy via network aliases, so URLs are identical everywhere.
+services:
+  caddy:
+    image: docker.io/library/caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data
+      - ./caddy/config:/config
+    networks:
+      default:
+        aliases:
+          - home.arpa
+          - matrix.home.arpa
+          - auth.home.arpa
+          - chat.home.arpa
+
+  postgresql:
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${PG_PASS:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+      timeout: 5s
+    volumes:
+      - database:/var/lib/postgresql/data
+
+  authentik-server:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    command: server
+    restart: unless-stopped
+    shm_size: 512mb
+    env_file: .env
+    environment: &ak-env
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS:?}
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?}
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    volumes:
+      - ./authentik/data:/data
+      - ./authentik/custom-templates:/templates
+
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    command: worker
+    restart: unless-stopped
+    shm_size: 512mb
+    env_file: .env
+    environment: *ak-env
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    volumes:
+      - ./authentik/data:/data
+      - ./authentik/certs:/certs
+      - ./authentik/custom-templates:/templates
+      - ./blueprints:/blueprints/custom:ro
+
+  synapse:
+    image: docker.io/matrixdotorg/synapse:latest
+    restart: unless-stopped
+    # Trust Caddy's local CA (for OIDC calls to https://auth.home.arpa) on top of the system CAs.
+    entrypoint: ["/bin/sh", "-c", "cat /etc/ssl/certs/ca-certificates.crt /caddy-ca/root.crt > /tmp/ca-bundle.crt && exec /start.py"]
+    environment:
+      SSL_CERT_FILE: /tmp/ca-bundle.crt
+    volumes:
+      - ./synapse:/data
+      - ./caddy/data/caddy/pki/authorities/local:/caddy-ca:ro
+    depends_on:
+      caddy:
+        condition: service_started
+      authentik-server:
+        condition: service_healthy
+
+  element:
+    image: docker.io/vectorim/element-web:latest
+    restart: unless-stopped
+    volumes:
+      - ./element/config.json:/app/config.json:ro
+
+  # Matrix Authentication Service: OIDC-native login (required by Element X), upstream = Authentik
+  mas:
+    image: ghcr.io/element-hq/matrix-authentication-service:latest
+    restart: unless-stopped
+    command: ["server", "--config", "/config/config.yaml"]
+    volumes:
+      - ./mas/config.yaml:/config/config.yaml:ro
+      - ./caddy/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro   # trust Caddy's local CA
+    environment:
+      SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+  # Element Call backend: LiveKit SFU + Matrix token service
+  livekit:
+    image: docker.io/livekit/livekit-server:latest
+    restart: unless-stopped
+    command: ["--config", "/etc/livekit.yaml"]
+    ports:
+      - "7881:7881/tcp"   # ICE over TCP
+      - "7882:7882/udp"   # ICE over UDP (single muxed port)
+    volumes:
+      - ./livekit/livekit.yaml:/etc/livekit.yaml:ro
+
+  lk-jwt:
+    image: ghcr.io/element-hq/lk-jwt-service:latest
+    restart: unless-stopped
+    environment:
+      LIVEKIT_JWT_BIND: ":8080"
+      LIVEKIT_URL: wss://matrix.home.arpa/livekit/sfu
+      LIVEKIT_KEY: ${LIVEKIT_KEY:?}
+      LIVEKIT_SECRET: ${LIVEKIT_SECRET:?}
+      LIVEKIT_FULL_ACCESS_HOMESERVERS: home.arpa
+      SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+    volumes:
+      - ./caddy/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
+
+volumes:
+  database:

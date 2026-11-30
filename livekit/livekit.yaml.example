@@ -1,0 +1,13 @@
+# Copy to livekit/livekit.yaml and replace KEY/SECRET with LIVEKIT_KEY / LIVEKIT_SECRET from .env.
+port: 7880
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: false
+  node_ip: 127.0.0.1        # IP that browsers/phones use to reach this machine
+room:
+  auto_create: false        # rooms are created by lk-jwt-service
+keys:
+  KEY: SECRET
+logging:
+  level: info
