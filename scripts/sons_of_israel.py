@@ -1,13 +1,19 @@
-"""Sons of Israel: Jacob + sons + grandsons + great-grandsons (NRSVUE spellings).
+"""Sons of Israel: Jacob + sons + grandsons + great-grandsons + great-great-grandsons (NRSVUE spellings).
 
 Sources: Genesis 46:8-27 (sons, grandsons, sons of Perez and Beriah),
 Exodus 6:16-19 (sons of Gershon, Kohath, Merari), Numbers 26:8 (Eliab son of Pallu),
 Numbers 26:29,35 (Machir son of Manasseh; Shuthelah, Becher, Tahan of Ephraim).
+Generation 5 (GEN5): Numbers 26:9, 29, 36; Exodus 6:20-22; 1 Chronicles 2:9, 7:31-32, 23:19-23.
 
 Modes:
   python3 sons_of_israel.py blueprint OUT.yaml   -> Authentik blueprint (users)
   python  sons_of_israel.py synapse              -> run INSIDE the synapse container:
                                                     accounts, rooms, invites, joins (idempotent)
+  python3 sons_of_israel.py list                 -> print everyone (gen, mxid, display name, rooms)
+
+With MAS enabled, Synapse's admin login endpoint is gone: run scripts/seed_mas.sh instead. It
+registers accounts in MAS, issues compatibility tokens into /data/mas_tokens.json, then runs the
+synapse mode, which uses those tokens when the file exists.
 """
 import json, sys
 
@@ -31,15 +37,36 @@ TREE = {
     "Naphtali": {"Jahzeel": [], "Guni": [], "Jezer": [], "Shillem": []},
 }
 
-# 12 tribe rooms, one per son of Jacob (Ephraim and Manasseh are part of Joseph's room).
+# Generation 5: sons of the great-grandsons, keyed by (tribe, father). Only lines where scripture
+# names them. Gershon's grandsons are left out: 1 Chronicles 6 and 23 disagree about them.
+GEN5 = {
+    ("Reuben", "Eliab"):     ["Nemuel", "Dathan", "Abiram"],                     # Num 26:9
+    ("Levi", "Amram"):       ["Aaron", "Moses"],                                 # Exod 6:20
+    ("Levi", "Izhar"):       ["Korah", "Nepheg", "Zichri"],                      # Exod 6:21
+    ("Levi", "Uzziel"):      ["Mishael", "Elzaphan", "Sithri"],                  # Exod 6:22
+    ("Levi", "Hebron"):      ["Jeriah", "Amariah", "Jahaziel", "Jekameam"],      # 1 Chr 23:19
+    ("Levi", "Mahli"):       ["Eleazar", "Kish"],                                # 1 Chr 23:21
+    ("Levi", "Mushi"):       ["Mahli", "Eder", "Jeremoth"],                      # 1 Chr 23:23
+    ("Judah", "Hezron"):     ["Jerahmeel", "Ram", "Chelubai"],                   # 1 Chr 2:9
+    ("Asher", "Heber"):      ["Japhlet", "Shomer", "Hotham"],                    # 1 Chr 7:32
+    ("Asher", "Malchiel"):   ["Birzaith"],                                       # 1 Chr 7:31
+    ("Joseph", "Machir"):    ["Gilead"],                                         # Num 26:29
+    ("Joseph", "Shuthelah"): ["Eran"],                                           # Num 26:36
+}
+
+# 12 tribe rooms, one per son of Jacob (Ephraim and Manasseh are part of Joseph's room),
+# plus ALL_ROOM, which everyone is in.
 ROOMS = {
     "reuben": "Reuben", "simeon": "Simeon", "levi": "Levi", "judah": "Judah",
     "issachar": "Issachar", "zebulun": "Zebulun", "dan": "Dan", "naphtali": "Naphtali",
     "gad": "Gad", "asher": "Asher", "joseph": "Joseph", "benjamin": "Benjamin",
+    "israel": "Israel (Jacob)",
 }
+ALL_ROOM = "israel"
 TOPICS = {
     "levi": "Descendants of Levi. Genesis 46:11; Exodus 6:16-19.",
     "joseph": "Descendants of Joseph through Manasseh and Ephraim. Genesis 46:20; Numbers 26:29, 35.",
+    "israel": "All the descendants of Jacob, whose name became Israel. Genesis 32:28; 46:8-27.",
 }
 
 
@@ -52,15 +79,25 @@ def build_people():
             people.append({"name": gs, "father": son, "gen": 3, "tribe": son})
             for g in ggs:
                 people.append({"name": g, "father": gs, "gen": 4, "tribe": son})
+    for (tribe, father), sons in GEN5.items():
+        assert any(p["tribe"] == tribe and p["name"] == father and p["gen"] == 4 for p in people), father
+        for s in sons:
+            people.append({"name": s, "father": father, "gen": 5, "tribe": tribe})
     # Usernames: lowercase name; names used by more than one person get ".<tribe>" (Ephraim/Manasseh
     # lines use the tribe-room name, not Joseph, so they read naturally).
+    # Duplicates are counted over generations 1-4 only, so adding generation 5 never renames an
+    # existing account; a generation-5 name that is already taken gets ".<father>" (@mahli.mushi).
     counts = {}
     for p in people:
-        counts[p["name"]] = counts.get(p["name"], 0) + 1
+        if p["gen"] <= 4:
+            counts[p["name"]] = counts.get(p["name"], 0) + 1
     for p in people:
         # Name qualifier for duplicate names (kept stable: e.g. @becher.ephraim, @hezron.judah).
         base = p["name"].lower()
-        p["localpart"] = f"{base}.{name_qualifier(p)}" if counts[p["name"]] > 1 else base
+        if p["gen"] == 5:
+            p["localpart"] = f"{base}.{p['father'].lower()}" if p["name"] in counts else base
+        else:
+            p["localpart"] = f"{base}.{name_qualifier(p)}" if counts[p["name"]] > 1 else base
         p["mxid"] = f"@{p['localpart']}:{SERVER}"
         p["display"] = "Jacob (Israel)" if p["name"] == "Jacob" else f"{p['name']} son of {p['father']}"
     return people
@@ -76,7 +113,7 @@ def name_qualifier(p):
 def rooms_of(p):
     if p["name"] == "Jacob":
         return list(ROOMS)
-    return [p["tribe"].lower()]
+    return [p["tribe"].lower(), ALL_ROOM]
 
 
 # ---------------------------------------------------------------- Authentik blueprint
@@ -129,7 +166,7 @@ def run_synapse():
         raise SystemExit(f"{method} {path}: still rate limited")
 
     def _call(method, path, token, body, ok):
-        req = urllib.request.Request(BASE + path, method=method,
+        req = urllib.request.Request(path if path.startswith("http") else BASE + path, method=method,
                                      data=None if body is None else json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json",
                                               **({"Authorization": f"Bearer {token}"} if token else {})})
@@ -142,9 +179,13 @@ def run_synapse():
                 raise SystemExit(f"{method} {path} -> {e.code} {data}")
             return e.code, data
 
+    # MAS mode: tokens issued by `mas-cli manage issue-compatibility-token` (see scripts/seed_mas.sh)
+    TOKENS = "/data/mas_tokens.json"
+    mas_tokens = json.load(open(TOKENS)) if os.path.exists(TOKENS) else None
+
     # 1. Server admin = @akadmin (maps to Authentik akadmin on SSO login via allow_existing_users)
-    admin = state.get("admin_token")
-    if admin:
+    admin = mas_tokens["admin"] if mas_tokens else state.get("admin_token")
+    if admin and not mas_tokens:
         code, _ = call("GET", "/_matrix/client/v3/account/whoami", admin, ok=(200, 401))
         if code != 200:
             admin = None
@@ -171,10 +212,13 @@ def run_synapse():
 
     people = build_people()
 
-    # 2. Accounts (no password: login is SSO-only via Authentik)
+    # 2. Accounts (no password: login is SSO-only via Authentik). Under MAS, MAS creates them.
     for p in people:
-        call("PUT", f"/_synapse/admin/v2/users/{urllib.parse.quote(p['mxid'])}", admin,
-             body={"displayname": p["display"]}, ok=(200, 201))
+        if mas_tokens:
+            call("GET", f"/_synapse/admin/v2/users/{urllib.parse.quote(p['mxid'])}", admin)
+        else:
+            call("PUT", f"/_synapse/admin/v2/users/{urllib.parse.quote(p['mxid'])}", admin,
+                 body={"displayname": p["display"]}, ok=(200, 201))
     print(f"accounts ensured: {len(people)}")
     # Exempt the seeded accounts from rate limits so bulk room setup doesn't hit 429s.
     for p in people:
@@ -183,6 +227,10 @@ def run_synapse():
 
     tokens = {}
     def token_for(p):
+        if p["mxid"] not in tokens and mas_tokens:
+            if p["mxid"] not in mas_tokens:
+                raise SystemExit(f"no MAS token for {p['mxid']} in {TOKENS}")
+            tokens[p["mxid"]] = mas_tokens[p["mxid"]]
         if p["mxid"] not in tokens:
             tokens[p["mxid"]] = call("POST", f"/_synapse/admin/v1/users/{urllib.parse.quote(p['mxid'])}/login",
                                      admin, body={})[1]["access_token"]
@@ -246,8 +294,10 @@ def run_synapse():
     print(f"new memberships: {joined}")
 
     # 5. Drop the temporary per-user tokens (keep admin's)
+    # Under MAS the legacy logout endpoint is served by MAS's compatibility layer, not Synapse.
+    logout = ("http://mas:8080" if mas_tokens else "") + "/_matrix/client/v3/logout"
     for mxid, t in tokens.items():
-        call("POST", "/_matrix/client/v3/logout", t, body={})
+        call("POST", logout, t, body={})
 
     # 6. Summary
     for key, rid in state["rooms"].items():
@@ -269,5 +319,13 @@ if __name__ == "__main__":
     elif mode == "list":
         for p in build_people():
             print(p["gen"], p["mxid"].ljust(28), p["display"].ljust(28), ",".join(rooms_of(p)))
+    elif mode == "pending":
+        # Host side, for seed_mas.sh: localparts that still have to join a room.
+        # argv[2] = state file; stdin = "user_id<TAB>room_id" lines of current joins.
+        rooms = json.load(open(sys.argv[2])).get("rooms", {})
+        joined = {tuple(l.rstrip("\n").split("\t")) for l in sys.stdin if "\t" in l}
+        for p in build_people():
+            if any(k not in rooms or (p["mxid"], rooms[k]) not in joined for k in rooms_of(p)):
+                print(p["localpart"])
     else:
         sys.exit(__doc__)

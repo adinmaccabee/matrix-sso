@@ -13,7 +13,7 @@ entries:
       is_active: true
       attributes:
         generation: 1
-        rooms: ["reuben", "simeon", "levi", "judah", "issachar", "zebulun", "dan", "naphtali", "gad", "asher", "joseph", "benjamin"]
+        rooms: ["reuben", "simeon", "levi", "judah", "issachar", "zebulun", "dan", "naphtali", "gad", "asher", "joseph", "benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "reuben"
@@ -23,7 +23,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["reuben"]
+        rooms: ["reuben", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "hanoch"
@@ -33,7 +33,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["reuben"]
+        rooms: ["reuben", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "pallu"
@@ -43,7 +43,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["reuben"]
+        rooms: ["reuben", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "eliab"
@@ -53,7 +53,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["reuben"]
+        rooms: ["reuben", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "hezron.reuben"
@@ -63,7 +63,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["reuben"]
+        rooms: ["reuben", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "carmi"
@@ -73,7 +73,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["reuben"]
+        rooms: ["reuben", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "simeon"
@@ -83,7 +83,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jemuel"
@@ -93,7 +93,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jamin"
@@ -103,7 +103,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ohad"
@@ -113,7 +113,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jachin"
@@ -123,7 +123,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "zohar"
@@ -133,7 +133,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shaul"
@@ -143,7 +143,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["simeon"]
+        rooms: ["simeon", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "levi"
@@ -153,7 +153,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "gershon"
@@ -163,7 +163,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "libni"
@@ -173,7 +173,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shimei"
@@ -183,7 +183,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "kohath"
@@ -193,7 +193,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "amram"
@@ -203,7 +203,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "izhar"
@@ -213,7 +213,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "hebron"
@@ -223,7 +223,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "uzziel"
@@ -233,7 +233,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "merari"
@@ -243,7 +243,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "mahli"
@@ -253,7 +253,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "mushi"
@@ -263,7 +263,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["levi"]
+        rooms: ["levi", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "judah"
@@ -273,7 +273,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "er"
@@ -283,7 +283,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "onan"
@@ -293,7 +293,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shelah"
@@ -303,7 +303,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "perez"
@@ -313,7 +313,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "hezron.judah"
@@ -323,7 +323,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "hamul"
@@ -333,7 +333,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "zerah"
@@ -343,7 +343,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["judah"]
+        rooms: ["judah", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "issachar"
@@ -353,7 +353,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["issachar"]
+        rooms: ["issachar", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "tola"
@@ -363,7 +363,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["issachar"]
+        rooms: ["issachar", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "puvah"
@@ -373,7 +373,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["issachar"]
+        rooms: ["issachar", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jashub"
@@ -383,7 +383,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["issachar"]
+        rooms: ["issachar", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shimron"
@@ -393,7 +393,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["issachar"]
+        rooms: ["issachar", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "zebulun"
@@ -403,7 +403,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["zebulun"]
+        rooms: ["zebulun", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "sered"
@@ -413,7 +413,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["zebulun"]
+        rooms: ["zebulun", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "elon"
@@ -423,7 +423,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["zebulun"]
+        rooms: ["zebulun", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jahleel"
@@ -433,7 +433,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["zebulun"]
+        rooms: ["zebulun", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "gad"
@@ -443,7 +443,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ziphion"
@@ -453,7 +453,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "haggi"
@@ -463,7 +463,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shuni"
@@ -473,7 +473,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ezbon"
@@ -483,7 +483,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "eri"
@@ -493,7 +493,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "arodi"
@@ -503,7 +503,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "areli"
@@ -513,7 +513,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["gad"]
+        rooms: ["gad", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "asher"
@@ -523,7 +523,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "imnah"
@@ -533,7 +533,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ishvah"
@@ -543,7 +543,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ishvi"
@@ -553,7 +553,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "beriah"
@@ -563,7 +563,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "heber"
@@ -573,7 +573,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "malchiel"
@@ -583,7 +583,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["asher"]
+        rooms: ["asher", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "joseph"
@@ -593,7 +593,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "manasseh"
@@ -603,7 +603,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "machir"
@@ -613,7 +613,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ephraim"
@@ -623,7 +623,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shuthelah"
@@ -633,7 +633,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "becher.ephraim"
@@ -643,7 +643,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "tahan"
@@ -653,7 +653,7 @@ entries:
       is_active: true
       attributes:
         generation: 4
-        rooms: ["joseph"]
+        rooms: ["joseph", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "benjamin"
@@ -663,7 +663,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "bela"
@@ -673,7 +673,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "becher.benjamin"
@@ -683,7 +683,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ashbel"
@@ -693,7 +693,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "gera"
@@ -703,7 +703,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "naaman"
@@ -713,7 +713,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ehi"
@@ -723,7 +723,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "rosh"
@@ -733,7 +733,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "muppim"
@@ -743,7 +743,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "huppim"
@@ -753,7 +753,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "ard"
@@ -763,7 +763,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["benjamin"]
+        rooms: ["benjamin", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "dan"
@@ -773,7 +773,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["dan"]
+        rooms: ["dan", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "hashum"
@@ -783,7 +783,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["dan"]
+        rooms: ["dan", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "naphtali"
@@ -793,7 +793,7 @@ entries:
       is_active: true
       attributes:
         generation: 2
-        rooms: ["naphtali"]
+        rooms: ["naphtali", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jahzeel"
@@ -803,7 +803,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["naphtali"]
+        rooms: ["naphtali", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "guni"
@@ -813,7 +813,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["naphtali"]
+        rooms: ["naphtali", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "jezer"
@@ -823,7 +823,7 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["naphtali"]
+        rooms: ["naphtali", "israel"]
   - model: authentik_core.user
     identifiers:
       username: "shillem"
@@ -833,4 +833,294 @@ entries:
       is_active: true
       attributes:
         generation: 3
-        rooms: ["naphtali"]
+        rooms: ["naphtali", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "nemuel"
+    attrs:
+      name: "Nemuel son of Eliab"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["reuben", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "dathan"
+    attrs:
+      name: "Dathan son of Eliab"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["reuben", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "abiram"
+    attrs:
+      name: "Abiram son of Eliab"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["reuben", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "aaron"
+    attrs:
+      name: "Aaron son of Amram"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "moses"
+    attrs:
+      name: "Moses son of Amram"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "korah"
+    attrs:
+      name: "Korah son of Izhar"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "nepheg"
+    attrs:
+      name: "Nepheg son of Izhar"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "zichri"
+    attrs:
+      name: "Zichri son of Izhar"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "mishael"
+    attrs:
+      name: "Mishael son of Uzziel"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "elzaphan"
+    attrs:
+      name: "Elzaphan son of Uzziel"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "sithri"
+    attrs:
+      name: "Sithri son of Uzziel"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "jeriah"
+    attrs:
+      name: "Jeriah son of Hebron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "amariah"
+    attrs:
+      name: "Amariah son of Hebron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "jahaziel"
+    attrs:
+      name: "Jahaziel son of Hebron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "jekameam"
+    attrs:
+      name: "Jekameam son of Hebron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "eleazar"
+    attrs:
+      name: "Eleazar son of Mahli"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "kish"
+    attrs:
+      name: "Kish son of Mahli"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "mahli.mushi"
+    attrs:
+      name: "Mahli son of Mushi"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "eder"
+    attrs:
+      name: "Eder son of Mushi"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "jeremoth"
+    attrs:
+      name: "Jeremoth son of Mushi"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["levi", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "jerahmeel"
+    attrs:
+      name: "Jerahmeel son of Hezron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["judah", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "ram"
+    attrs:
+      name: "Ram son of Hezron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["judah", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "chelubai"
+    attrs:
+      name: "Chelubai son of Hezron"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["judah", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "japhlet"
+    attrs:
+      name: "Japhlet son of Heber"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["asher", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "shomer"
+    attrs:
+      name: "Shomer son of Heber"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["asher", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "hotham"
+    attrs:
+      name: "Hotham son of Heber"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["asher", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "birzaith"
+    attrs:
+      name: "Birzaith son of Malchiel"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["asher", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "gilead"
+    attrs:
+      name: "Gilead son of Machir"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["joseph", "israel"]
+  - model: authentik_core.user
+    identifiers:
+      username: "eran"
+    attrs:
+      name: "Eran son of Shuthelah"
+      path: "users/sons-of-israel"
+      is_active: true
+      attributes:
+        generation: 5
+        rooms: ["joseph", "israel"]

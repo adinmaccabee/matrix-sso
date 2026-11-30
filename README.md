@@ -10,6 +10,7 @@ Everything is served on `*.home.arpa` behind Caddy with a self-signed local CA.
 | https://home.arpa | Matrix Authentication Service (MAS), the OIDC login used by Element X and Element Web; also serves `.well-known/matrix/*` |
 | https://auth.home.arpa | Authentik, the identity provider behind MAS |
 | `matrix.home.arpa/livekit/{sfu,jwt}` | LiveKit SFU + `lk-jwt-service`, the Element Call backend |
+| https://mail.home.arpa | mailcow (optional, separate Compose project; see [Mail](#mail-mailcow)) |
 
 ## How it fits together
 
@@ -30,10 +31,24 @@ browser / Element X ──► Caddy (443, local CA) ──► Element Web
 
 ## Demo data
 
-[`scripts/sons_of_israel.py`](scripts/sons_of_israel.py) creates Jacob and his male descendants down to his great-grandsons (NRSVUE spellings; Genesis 46, Exodus 6, Numbers 26).
-That's 83 accounts, in 12 tribe rooms (one per son of Jacob, created by `@jacob`).
+[`scripts/sons_of_israel.py`](scripts/sons_of_israel.py) creates Jacob and his male descendants down to his great-great-grandsons, where scripture names them (NRSVUE spellings; Genesis 46, Exodus 6, Numbers 26, 1 Chronicles 2, 7, 23).
+That's 112 accounts, in 12 tribe rooms (one per son of Jacob), plus `#israel`, which everyone is in. All rooms are created by `@jacob`.
 `python3 scripts/sons_of_israel.py list` shows the list.
-The Synapse part of the script predates MAS. It uses Synapse's admin login endpoint, which isn't available once MAS is enabled.
+With MAS enabled, apply it with [`scripts/seed_mas.sh`](scripts/seed_mas.sh) (rerunnable). That script registers accounts in MAS and runs the Synapse part with MAS compatibility tokens, because Synapse's admin login endpoint isn't available under MAS.
+
+## Mail (mailcow)
+
+[mailcow](https://mailcow.email) runs as its own Compose project (default `~/mailcow-dockerized`). Its nginx listens on `127.0.0.1:8880` only, and Caddy serves it as `mail.home.arpa` (via `host.docker.internal`).
+Mail is local only: the mail domain is `home.arpa`, with no public DNS and no Let's Encrypt. ClamAV is off to save memory.
+
+- **Login:** mailcow's generic OIDC points at Authentik ([`blueprints/mailcow.yaml`](blueprints/mailcow.yaml)).
+  The demo users have no email in Authentik, so the provider's email claim is `<username>@home.arpa`, the same localpart as the Matrix ID.
+  mailcow creates the mailbox on first login from its `Default` template.
+- **Reaching Authentik:** mailcow's PHP container gets `auth.home.arpa` → `host-gateway` and a CA bundle that includes Caddy's root, in a `docker-compose.override.yml`.
+  Rerun the script if Caddy's CA changes.
+- **Setup:** add `MAILCOW_OIDC_SECRET` to `.env`, recreate `authentik-server`/`authentik-worker` (they read `.env`), then run [`scripts/mailcow_setup.sh`](scripts/mailcow_setup.sh).
+  The script writes a random admin password to `.admin-password` in the mailcow directory. The admin login is `/admin`.
+- mailcow needs about 3 GiB of RAM on top of this stack, so give Docker Desktop's VM at least 6–8 GiB.
 
 ## What is *not* in this repo
 
@@ -50,7 +65,7 @@ Setting it up from scratch means generating `.env`, a Synapse config (`synapse g
 
 ## Client setup
 
-- Map `home.arpa`, `chat.home.arpa`, `matrix.home.arpa` and `auth.home.arpa` to the host in your hosts file or DNS.
+- Map `home.arpa`, `chat.home.arpa`, `matrix.home.arpa`, `auth.home.arpa` (and `mail.home.arpa` if you use mailcow) to the host in your hosts file or DNS.
 - Trust Caddy's root CA: `caddy/data/caddy/pki/authorities/local/root.crt`.
   - **Windows:** `certutil -user -addstore Root root.crt`
   - **Firefox:** Firefox keeps its own store; add the CA with NSS `certutil -A -t "C,," -d sql:<profile>` or through the Firefox settings.

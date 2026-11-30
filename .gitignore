@@ -12,6 +12,7 @@
 /blueprints/*
 !/blueprints/matrix-synapse.yaml
 !/blueprints/sons-of-israel.yaml
+!/blueprints/mailcow.yaml
 
 !/element/
 /element/*
@@ -25,3 +26,5 @@
 /scripts/*
 !/scripts/sons_of_israel.py
 !/scripts/allow_calls.py
+!/scripts/seed_mas.sh
+!/scripts/mailcow_setup.sh

@@ -45,3 +45,8 @@ auth.home.arpa {
 chat.home.arpa {
 	reverse_proxy element:80
 }
+
+# mailcow (separate stack in ~/mailcow-dockerized; its nginx listens on host 127.0.0.1:8880)
+mail.home.arpa {
+	reverse_proxy host.docker.internal:8880
+}
